@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Make Bee Trip — Honey-bee luxury travel design system */
+
+@layer base {
+  :root {
+    /* Mint green theme #88E788 */
+    --background: 120 67% 72%;
+    --foreground: 140 60% 10%;
+
+    --card: 120 50% 96%;
+    --card-foreground: 140 60% 10%;
+
+    --popover: 120 50% 96%;
+    --popover-foreground: 140 60% 10%;
+
+    /* Primary mint green */
+    --primary: 130 60% 38%;
+    --primary-foreground: 120 50% 98%;
+    --primary-glow: 125 70% 60%;
+
+    --secondary: 140 60% 10%;
+    --secondary-foreground: 120 50% 98%;
+
+    --muted: 120 40% 88%;
+    --muted-foreground: 140 20% 28%;
+
+    --accent: 120 70% 85%;
+    --accent-foreground: 140 60% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 130 40% 78%;
+    --input: 130 40% 78%;
+    --ring: 130 60% 38%;
+
+    --radius: 1.25rem;
+
+    /* Mint gradients */
+    --gradient-honey: linear-gradient(135deg, hsl(125 70% 60%), hsl(135 65% 42%));
+    --gradient-sunset: linear-gradient(180deg, hsl(120 67% 72% / 0) 0%, hsl(140 60% 10% / 0.85) 100%);
+    --gradient-glow: radial-gradient(ellipse at top, hsl(125 80% 70% / 0.55), transparent 60%);
+    --gradient-comb: linear-gradient(135deg, hsl(130 60% 38% / 0.15), hsl(130 60% 38% / 0));
+
+    /* Shadows */
+    --shadow-honey: 0 20px 60px -15px hsl(130 60% 38% / 0.45);
+    --shadow-soft: 0 10px 40px -10px hsl(140 60% 10% / 0.18);
+    --shadow-glass: 0 8px 32px hsl(140 60% 10% / 0.10);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    --background: 140 40% 8%;
+    --foreground: 120 50% 96%;
+
+    --card: 140 35% 12%;
+    --card-foreground: 120 50% 96%;
+
+    --popover: 140 35% 12%;
+    --popover-foreground: 120 50% 96%;
+
+    --primary: 125 70% 55%;
+    --primary-foreground: 140 60% 8%;
+    --primary-glow: 120 80% 70%;
+
+    --secondary: 120 50% 96%;
+    --secondary-foreground: 140 60% 8%;
+
+    --muted: 140 30% 16%;
+    --muted-foreground: 120 25% 70%;
+
+    --accent: 130 40% 22%;
+    --accent-foreground: 120 80% 80%;
+
+    --border: 140 30% 20%;
+    --input: 140 30% 20%;
+    --ring: 125 70% 55%;
+
+    --gradient-sunset: linear-gradient(180deg, hsl(140 40% 8% / 0) 0%, hsl(140 40% 8% / 0.95) 100%);
+    --gradient-comb: linear-gradient(135deg, hsl(125 70% 55% / 0.1), hsl(125 70% 55% / 0));
+    --shadow-honey: 0 20px 60px -15px hsl(125 70% 55% / 0.4);
+    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .honey-text {
+    background: var(--gradient-honey);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .honey-bg {
+    background: var(--gradient-honey);
+  }
+
+  .shadow-honey {
+    box-shadow: var(--shadow-honey);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .honeycomb-pattern {
+    background-image:
+      radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.08) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+}
